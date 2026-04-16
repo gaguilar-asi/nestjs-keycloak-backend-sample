@@ -13,7 +13,9 @@ import { ConfigModule } from '@nestjs/config';
       autoSchemaFile: true,
       context: ({ req, res }) => ({req, res})
     }),
-    ConfigModule
+    ConfigModule.forRoot({
+      isGlobal: true
+    })
   ],
   controllers: [AuthController],
   providers: [AuthService, UserResolver],
